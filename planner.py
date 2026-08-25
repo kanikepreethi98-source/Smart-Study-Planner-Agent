@@ -1,6 +1,19 @@
 def prioritize_subjects(subjects):
     """
     Planner Agent
-    Sort subjects by nearest deadline.
+
+    Prioritizes subjects based on the number of days
+    remaining until the exam.
+
+    Fewer days remaining = higher priority.
     """
-    return sorted(subjects, key=lambda x: x["days_left"])
+
+    if not subjects:
+        return []
+
+    ordered = sorted(
+        subjects,
+        key=lambda x: x["days_left"]
+    )
+
+    return ordered
