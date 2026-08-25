@@ -13,16 +13,26 @@ num = st.number_input(
 
 subjects = []
 
-for i in range(num):
-    name = st.text_input(f"Subject {i+1} Name", key=f"name{i}")
+for i in range(int(num)):
+
+    name = st.text_input(
+        f"Subject {i+1} Name",
+        key=f"name{i}"
+    )
+
     days = st.number_input(
         f"Days Left for {i+1}",
         min_value=1,
         value=5,
         key=f"days{i}"
     )
+
     if name:
-        subjects.append({"subject": name, "days_left": days})
+        subjects.append({
+            "subject": name,
+            "days_left": int(days)
+        })
+
 
 hours = st.number_input(
     "Available Study Hours",
@@ -31,16 +41,38 @@ hours = st.number_input(
     value=6
 )
 
+
 if st.button("Generate Study Plan"):
-    ordered = prioritize_subjects(subjects)
-    schedule = create_schedule(ordered, hours)
-    feedback = review_schedule(schedule)
 
-    st.subheader("Today's Schedule")
+    if not subjects:
 
-    for item in schedule:
-        st.write(f"• {item}")
+        st.warning("Please enter at least one subject.")
 
-    st.subheader("Reviewer Feedback")
-    for f in feedback:
-        st.write(f"✅ {f}")
+    else:
+
+        # Planner Agent
+        ordered = prioritize_subjects(subjects)
+
+        # Scheduler Agent
+        schedule = create_schedule(
+            ordered,
+            int(hours)
+        )
+
+        # Reviewer Agent
+        feedback = review_schedule(
+            schedule,
+            int(hours)
+        )
+
+
+        st.subheader("Today's Schedule")
+
+        for item in schedule:
+            st.write(f"• {item}")
+
+
+        st.subheader("Reviewer Feedback")
+
+        for f in feedback:
+            st.write(f"✅ {f}")
